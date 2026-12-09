@@ -244,11 +244,24 @@ def show_result(d, name):
 
 
 # ---------------------------------------------------------------- UI
+CSS = """
+/* Gradio's own Settings button: out of the footer, into the top-right corner of the page */
+.gradio-container { position: relative; }
+footer button.settings { position: absolute; top: 14px; right: 16px; z-index: 50; }
+footer .record + .divider { display: none; }   /* the dot that separated Settings in the footer */
+#app-title { padding-right: 110px; }           /* keep the title clear of the Settings button */
+/* Interface language: bottom-right corner, just above the footer */
+#ui-lang-row > .form { background: transparent; border: none; box-shadow: none; }
+#ui-lang { flex: 0 0 220px !important; max-width: 220px; margin-left: auto !important; margin-right: 0 !important; }
+"""
+
+
 def build_ui(lang0=DEFAULT_LANG):
     with gr.Blocks(title="VoiceModel TTS") as demo:
-        with gr.Row():
-            title = gr.Markdown(t(lang0, "title"))
-            ui_lang = gr.Dropdown(UI_LANGS, value=lang0, label=t(lang0, "ui_lang"), scale=0, min_width=180)
+        title = gr.Markdown(t(lang0, "title"), elem_id="app-title")
+        # created first (every tab reads it), drawn at the bottom-right of the page
+        ui_lang = gr.Dropdown(UI_LANGS, value=lang0, label=t(lang0, "ui_lang"), min_width=180,
+                              elem_id="ui-lang", render=False)
         status = gr.Markdown(vram_status(lang0))
         with gr.Tab(t(lang0, "tab_synth")) as tab1:
             synth_tab(lang0, ui_lang, status)
@@ -256,6 +269,8 @@ def build_ui(lang0=DEFAULT_LANG):
             compare_tab(lang0, ui_lang, status)
         with gr.Tab(t(lang0, "tab_library")) as tab3:
             library_tab(lang0, ui_lang)
+        with gr.Row(elem_id="ui-lang-row"):
+            ui_lang.render()
 
         ui_lang.change(lambda l: (gr.update(value=t(l, "title")), gr.update(label=t(l, "ui_lang")), vram_status(l),
                                   gr.update(label=t(l, "tab_synth")), gr.update(label=t(l, "tab_compare")),
@@ -423,7 +438,7 @@ def main():
     a = p.parse_args()
     demo = build_ui(a.lang)
     demo.queue(default_concurrency_limit=1)
-    demo.launch(server_name=a.ip, server_port=a.port, show_error=True)
+    demo.launch(server_name=a.ip, server_port=a.port, show_error=True, css=CSS)
 
 
 if __name__ == "__main__":
