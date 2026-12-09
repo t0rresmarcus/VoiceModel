@@ -1,0 +1,12 @@
+# Tested with Python 3.12 on Windows 11, RTX 4060 Laptop (8GB), CUDA 12.6.
+# Install PyTorch with CUDA first, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1
+transformers==4.57.3
+qwen-tts==0.1.1
+gradio==6.17.3
+huggingface_hub==0.36.2
+soundfile==0.14.0
+librosa==1.0.1
+numpy==2.5.5
+pandas==3.1.2

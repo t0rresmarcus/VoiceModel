@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Generated audio and caches
+outputs/
+ref_cache/
+
+# Large local datasets (over GitHub's file size limit)
+voice_samples/
+
+# Local editor / agent settings
+.claude/
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
